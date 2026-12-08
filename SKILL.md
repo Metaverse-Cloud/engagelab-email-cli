@@ -194,7 +194,7 @@ engagelab-email-cli emails send --mailbox-id <mailbox_id> --to <recipient> --sub
 ```
 
 **Parameters Schema**
-- `--mailbox-id` (long, required): Specifies the mailbox ID of the sending identity.
+- `--mailbox-id` (string, required): Mailbox ID of the sending identity, taken from the `mailbox list` output.
 - `--to` (string, required): Recipient, supports repeated passing for multiple recipients.
 - `--subject` (string, required): Email subject.
 - `--text` / `--html` (string, conditionally required): Email body.

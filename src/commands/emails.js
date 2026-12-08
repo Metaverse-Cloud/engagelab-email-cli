@@ -1,5 +1,5 @@
 import { resolveRequestBody } from '../core/request-body.js';
-import { collect, parseNonNegativeInteger, parsePositiveInteger, requireValue } from '../core/validators.js';
+import { collect, parseMailboxId, parseNonNegativeInteger, parsePositiveInteger, requireValue } from '../core/validators.js';
 import { formatDetail, formatMessageList, formatSendResult } from '../output/formatters.js';
 import { ui } from '../output/ui.js';
 import { ReceivingService } from '../services/receiving-service.js';
@@ -62,7 +62,7 @@ function registerSend(emails) {
   const send = emails
     .command('send')
     .description('Send a new email')
-    .option('--mailbox-id <id>', 'Mailbox ID', parsePositiveInteger)
+    .option('--mailbox-id <id>', 'Mailbox ID from mailbox list', parseMailboxId)
     .option('--from <email>', 'Sender email address')
     .option('--to <email>', 'Recipient email address', collect)
     .option('--subject <text>', 'Email subject')
@@ -93,7 +93,7 @@ function registerReceiving(emails) {
   receiving
     .command('list')
     .description('List inbound messages')
-    .option('--mailbox-id <id>', 'Filter by mailbox ID', parsePositiveInteger)
+    .option('--mailbox-id <id>', 'Filter by mailbox ID', parseMailboxId)
     .option('--keyword <text>', 'Search keyword')
     .option('--page-no <number>', 'Page number', parsePositiveInteger)
     .option('--page-size <number>', 'Page size', parsePositiveInteger)

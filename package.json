@@ -1,6 +1,6 @@
 {
   "name": "@engagelabemail/cli",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "CLI for EngageLab Agent Email: send, receive and monitor email for AI agents from the command line",
   "type": "module",
   "main": "./dist/index.cjs",

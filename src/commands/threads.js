@@ -1,5 +1,5 @@
 import { ThreadsService } from '../services/threads-service.js';
-import { parseNonNegativeInteger, parsePositiveInteger, requireValue } from '../core/validators.js';
+import { parseMailboxId, parseNonNegativeInteger, parsePositiveInteger, requireValue } from '../core/validators.js';
 import { createApiClient, queryFromOptions, withSpinner, writeResult } from './shared.js';
 import { formatDetail, formatMessageList, formatThreadList } from '../output/formatters.js';
 
@@ -9,7 +9,7 @@ export function registerThreadsCommands(program) {
   threads
     .command('list')
     .description('List threads')
-    .option('--mailbox-id <id>', 'Filter by mailbox ID', parsePositiveInteger)
+    .option('--mailbox-id <id>', 'Filter by mailbox ID', parseMailboxId)
     .option('--subject <text>', 'Search normalized subject')
     .option('--participant <email>', 'Search participant')
     .option('--start-time <timestamp>', 'Latest message start timestamp in milliseconds', parseNonNegativeInteger)
