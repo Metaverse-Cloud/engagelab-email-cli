@@ -351,7 +351,7 @@ Send a new email.
 
 | Option | Description |
 | --- | --- |
-| `--mailbox-id <id>` | Mailbox ID. |
+| `--mailbox-id <id>` | Mailbox ID from `mailbox list`. |
 | `--from <email>` | Sender email address. |
 | `--to <email>` | Recipient email address. Can be repeated. |
 | `--subject <text>` | Email subject. |

@@ -8,6 +8,14 @@ export function parsePositiveInteger(value) {
   return number;
 }
 
+export function parseMailboxId(value) {
+  const mailboxId = String(value).trim();
+  if (!mailboxId) {
+    throw validationError('Mailbox ID is required');
+  }
+  return mailboxId;
+}
+
 export function parseNonNegativeInteger(value) {
   const number = Number.parseInt(value, 10);
   if (!Number.isInteger(number) || number < 0) {
