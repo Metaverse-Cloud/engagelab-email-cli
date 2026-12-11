@@ -152,9 +152,28 @@ Send a reply to a specific inbound `messageUid`. The service handles standard em
 
 Before replying:
 - Read the full conversation with `threads messages` and use that verified context for the draft.
-- Keep the subject consistent with the original conversation unless the user explicitly asks to start a new thread.
+- Keep the subject consistent with the original conversation unless the user explicitly asks to start a new thread. Changing the subject makes most mail clients treat the reply as a brand-new conversation, so warn the user before sending a modified subject.
 - Present the intended mailbox, recipients, subject, and reply draft to the user.
 - Execute the reply command only after explicit user confirmation.
+
+**Reply Body Requirements**
+
+The service sends the body exactly as provided and never appends the original message, so the Agent must compose the quotation itself in `--text` / `--html`.
+
+- Attribution line: below the new reply content, add the standard sender and date line `On [Date], [Name] wrote:`.
+- HTML quotation: wrap the quoted original body in `<blockquote>`. For multi-round replies, nest one `<blockquote>` per earlier round so the history renders with stepped indentation.
+- Verbatim quotation: the quoted body must be a 100% literal copy of the original message. Never rewrite, paraphrase, summarize, substitute synonyms, or add or remove content.
+- Plain text quotation: prefix every quoted line with `> `.
+
+Compatibility style:
+
+```html
+<blockquote class="gmail_quote" style="border-left: 1px solid #ccc; margin: 0 0 0 0.8ex; padding-left: 1ex;">
+    <!-- Original message body, copied verbatim -->
+</blockquote>
+```
+
+Take the quoted body from the `threads messages --include-content` output, never from memory.
 
 **CLI Command Format**
 ```bash
