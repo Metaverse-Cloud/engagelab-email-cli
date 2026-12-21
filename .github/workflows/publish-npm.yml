@@ -20,7 +20,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
 
       - name: Update npm for trusted publishing
         run: npm install -g npm@latest
@@ -39,3 +39,5 @@ jobs:
 
       - name: Publish to npm
         run: npm publish .npm-package --access public
+        env:
+          NPM_CONFIG_LOGLEVEL: verbose
