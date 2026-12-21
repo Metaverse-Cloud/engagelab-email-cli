@@ -4,7 +4,7 @@
 
 Install: `npm install -g @engagelabemail/cli`
 Binary: `engagelab-email-cli`
-Requires: Node.js >= 20; an EngageLab Secret Key (`sk_sg_` / `sk_tr_` prefix selects the API region); login via `engagelab-email-cli login`.
+Requires: Node.js >= 20; an EngageLab Secret Key (`sk_<region>_` prefix — `sg`, `tr`, `us`, `de` — selects the API region); login via `engagelab-email-cli login`.
 
 Verified commands (see README for the full set):
 
