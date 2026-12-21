@@ -11,6 +11,7 @@ jobs:
 
     permissions:
       contents: read
+      id-token: write # npm trusted publishing (OIDC)
 
     steps:
       - name: Checkout
@@ -20,7 +21,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          registry-url: https://registry.npmjs.org
+
+      - name: Update npm for trusted publishing
+        run: npm install -g npm@latest
 
       - name: Enable Corepack
         run: corepack enable
@@ -36,5 +39,3 @@ jobs:
 
       - name: Publish to npm
         run: npm publish .npm-package --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
