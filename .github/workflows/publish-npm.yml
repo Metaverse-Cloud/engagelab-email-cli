@@ -39,5 +39,3 @@ jobs:
 
       - name: Publish to npm
         run: npm publish .npm-package --access public
-        env:
-          NPM_CONFIG_LOGLEVEL: verbose
